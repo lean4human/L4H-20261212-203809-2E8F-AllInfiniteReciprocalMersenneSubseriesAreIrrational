@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The infinitude hypothesis excludes the empty set and all nonempty finite sets.",
+      "clause": "infinite-sets",
+      "conclusion": "The proposition requires an irrational real sum for each set that satisfies both restrictions.",
+      "definitions": "For a set of naturals, A.Infinite means the set contains infinitely many distinct elements. Such a set has a unique increasing enumeration.",
+      "dependencies": "Taking the range of an increasing sequence and enumerating a set of naturals give the two directions of the indexing correspondence. Absolute convergence makes this change of indexing preserve the sum.",
+      "hypotheses": "Infinitude and omission of zero are the two restrictions on the set. No growth, density, or coprimality restriction appears.",
+      "nonvacuity": "The full set of positive integers is an admissible instance.",
+      "quantifiers": "The universal binder ranges over all sets of natural numbers. The two implications select all infinite sets of positive exponents.",
+      "scope_and_credit": "The word any in the 1980 book, page 62, item iii is the source of the universal quantifier. Erdős repeats it in 1988 on page 105.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the classical summand is undefined. In Lean, real division by zero gives zero. At one the summand equals one.",
+      "clause": "positive-exponents",
+      "conclusion": "Every denominator in an admitted subseries is a positive real number.",
+      "definitions": "A natural number distinct from zero is at least one. Thus zero exclusion is equivalent to positivity of all exponents.",
+      "dependencies": "The fixed upstream erdos_257 omits the positivity hypothesis. Deleting zero from an infinite natural-number set leaves it infinite. Its Lean summand at zero is zero, so deleting that member leaves the sum unchanged.",
+      "hypotheses": "The hypothesis 0 ∉ A enforces the classical domain. It allows the exponent one.",
+      "nonvacuity": "The set of odd positive integers contains one, omits zero, and is infinite.",
+      "quantifiers": "For every admitted set, each member is a natural number distinct from zero.",
+      "scope_and_credit": "The positivity condition makes the intended domain of the source explicit. Section 2.1.2 of Kovač and Tao's arXiv version four also identifies the exponents in the original question as positive integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the term equals one. At exponent two it equals one third. The subtype gives each selected exponent once.",
+      "clause": "real-subseries",
+      "conclusion": "The function under tsum is exactly the reciprocal of the corresponding Mersenne number.",
+      "definitions": "The value n.val is the exponent of the member of A. The base and numerator are real, so the denominator uses real subtraction and the fraction uses real division.",
+      "dependencies": "Mathlib's tsum gives the real sum over the subtype. Absolute convergence ensures agreement with the classical ordered series.",
+      "hypotheses": "The exponents come from the infinite positive set fixed by the statement. The base is two for every term.",
+      "nonvacuity": "Taking the set of even positive integers yields an infinite subseries beginning with one third and one fifteenth.",
+      "quantifiers": "The sum takes one term for each member of the chosen set.",
+      "scope_and_credit": "The summand agrees with the 1980 conjecture and with Erdős Problems #257. Kovač and Tao's result about merging series from several bases addresses a different series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound holds with equality at exponent one. The positivity hypothesis excludes exponent zero before comparison.",
+      "clause": "absolute-convergence",
+      "conclusion": "The sum of 2/2^n over all positive n is two. Every subseries is absolutely summable, so tsum denotes the convergent sum.",
+      "definitions": "At each positive exponent the summand is positive. Its absolute value equals the summand itself.",
+      "dependencies": "The comparison uses only positivity and a geometric series. A separate Summable premise is unnecessary for the displayed series.",
+      "hypotheses": "For n at least one, 2^n is at least two. Subtracting one leaves at least 2^(n-1). Taking reciprocals bounds the term by 2/2^n.",
+      "nonvacuity": "For the set of all positive integers, the reciprocal Mersenne series converges while the sum of the reciprocals of the exponents diverges.",
+      "quantifiers": "The comparison applies at every positive exponent and hence for every allowed set of exponents.",
+      "scope_and_credit": "The 1968 paper proves irrationality for pairwise coprime exponents with summable reciprocals and states that coprimality can be removed. Cook supplies an averaging proof of that extension in the pinned manuscript. Both results with this summability condition concern the separate series of exponent reciprocals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite set yields a rational sum of rational terms. Such a set cannot serve as a counterexample to the quantified claim.",
+      "clause": "irrationality",
+      "conclusion": "The question in both languages asks for irrationality of the same subtype sum that Lean asserts.",
+      "definitions": "For a real number, Irrational means that it is outside the image of the rationals in the reals.",
+      "dependencies": "The target imports Mathlib and states the conjecture as a proposition. The cited theorems for selected supports do not enter the target as premises.",
+      "hypotheses": "The conjecture takes any infinite set of positive exponents. Each such set determines a real sum by absolute convergence.",
+      "nonvacuity": "Taking all positive exponents or all prime exponents gives two admissible cases whose irrationality has been proved.",
+      "quantifiers": "Irrational is asserted for every admissible set. A single admissible set with a rational sum would disprove the claim.",
+      "scope_and_credit": "Erdős proved the full-series case in 1948. Tao and Teräväinen's Theorem 1.3 proves the case of all primes and explicitly calls it a special case of E257. The discussion mentions prime powers as a modification and leaves the details to the reader. The bounded-shift question in 1988 and the later merged-series result do not settle E257.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "74ef5f0a8dfecd7265f5563d6ebd0309353cd3c04c32512108d4c480ee66960b",
+  "repository": "lean4human/L4H-20261212-203809-2E8F-AllInfiniteReciprocalMersenneSubseriesAreIrrational",
+  "reviewer_operation": "site-review-6UQWAiYOj9JxPddUk0z5afah9cuzDjL5-mdeVFTjG8s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős and Graham, page 62, item iii, say that the subseries is perhaps irrational for any strictly increasing sequence of exponents. Erdős, page 105 in 1988, repeats that question before the separate bounded-shift variant. Erdős Problems #257 gives the equivalent infinite-set statement. Every infinite set of positive integers can be enumerated in increasing order. The range of every infinite strictly increasing sequence of positive integers gives such a set. For each positive exponent n, the denominator 2^n − 1 is at least 2^(n−1). The absolute summands are therefore bounded by a summable geometric sequence, and the two indexings give the same real sum. The frozen target preserves the universal quantifier, positive exponent domain, fixed summand, and irrationality conclusion. The cited partial results supply evidence for specific sets or restricted families. The general statement remained open in the discussion following Theorem 1.3 of Tao and Teräväinen's April 2026 version.",
+  "source_digest": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2",
+  "target_id": "proposition"
+}

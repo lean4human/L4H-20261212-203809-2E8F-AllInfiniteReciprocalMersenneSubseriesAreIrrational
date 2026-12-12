@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\subseteq\\mathbb{Z}_{>0}$ be an infinite set.",
+      "id": "infinite-sets",
+      "lean_fragment": "∀ (A : Set ℕ), A.Infinite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下标为正整数",
+      "id": "positive-exponents",
+      "lean_fragment": "0 ∉ A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\in A}\\frac{1}{2^n-1}$$",
+      "id": "real-subseries",
+      "lean_fragment": "tsum (fun n : A => (1 : ℝ) / ((2 : ℝ) ^ n.val - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It converges for every such $A$ by comparison with a geometric series, since $0<1/(2^n-1)\\le 2/2^n$ for $n\\ge 1$.",
+      "id": "absolute-convergence",
+      "lean_fragment": "0 ∉ A →\n  Irrational (tsum (fun n : A => (1 : ℝ) / ((2 : ℝ) ^ n.val - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $A\\subseteq\\mathbb{Z}_{>0}$ 是无限集合。对每个这样的 $A$，级数\n$$\\sum_{n\\in A}\\frac{1}{2^n-1}$$\n的和都是无理数吗？",
+      "id": "irrationality",
+      "lean_fragment": "∀ (A : Set ℕ), A.Infinite → 0 ∉ A →\n  Irrational (tsum (fun n : A => (1 : ℝ) / ((2 : ℝ) ^ n.val - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5da39c3cabfb8f1a6fa2c6d24d89d428251b97d7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies a single real sum for each infinite set of positive exponents. A proof must cover every such set. A disproof can exhibit one such set with a rational sum.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the base-two question in 1980, and Erdős restated it in 1988. Erdős proved the full-series case in 1948 and later proved the case of pairwise coprime exponents with summable reciprocals. He stated that coprimality could be removed, and Will Cook gave a written proof for sets whose exponents have summable reciprocals. Terence Tao and Joni Teräväinen proved the case of the set of all primes.",
+      "motivation": "The sum of the reciprocals of all Mersenne numbers is irrational. The question asks whether this persists when retaining the terms from any infinite set of exponents.",
+      "statement": "Let $A\\subseteq\\mathbb{Z}_{>0}$ be an infinite set. Is the sum\n$$\\sum_{n\\in A}\\frac{1}{2^n-1}$$\nirrational for every such $A$?",
+      "title": "Erdős–Graham problem on reciprocal Mersenne subseries"
+    },
+    "zh": {
+      "contribution": "这条 Lean 命题为每个无限正整数下标集合指定一个实数和。证明须覆盖每个这样的集合。否证可举出一个满足条件且级数和为有理数的集合。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆于 1980 年提出底数为二的问题，埃尔德什于 1988 年重述。埃尔德什于 1948 年证明了全级数的情形，后来证明了下标两两互素且下标倒数可和的情形。他指出互素条件可以去掉，威尔·库克给出了在下标倒数可和条件下的书面证明。陶哲轩与约尼·泰雷韦伊宁证明了取全体素数为下标的情形。",
+      "motivation": "取全部梅森数的倒数求和会得到无理数。原题追问，无论选取哪一个无限下标集合，相应子级数的和是否仍为无理数。",
+      "statement": "设 $A\\subseteq\\mathbb{Z}_{>0}$ 是无限集合。对每个这样的 $A$，级数\n$$\\sum_{n\\in A}\\frac{1}{2^n-1}$$\n的和都是无理数吗？",
+      "title": "埃尔德什–格雷厄姆的梅森数倒数子级数无理性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203809-2E8F-AllInfiniteReciprocalMersenneSubseriesAreIrrational",
+  "review_scope": {
+    "boundary_cases": "Zero would make the classical denominator vanish. At the smallest allowed exponent, one, the term and its geometric upper bound both equal one. Finite sets, including the empty set, give rational finite sums and are excluded.",
+    "correspondence": {
+      "conclusion": "Irrational asserts that the resulting real sum has no rational value. One admissible set with a rational sum would refute the proposition.",
+      "correspondence": "An infinite subset of positive integers has a strictly increasing enumeration. Conversely, the range of each infinite strictly increasing sequence of positive integers is an infinite set. Absolute convergence identifies the sum along the enumeration with the subtype sum.",
+      "definitions": "The set A consists of natural numbers. The subtype indexed by A supplies the actual exponent through n.val. The summand and sum are real, with fixed base two and denominator two to that exponent minus one.",
+      "hypotheses": "Every infinite subset of the natural numbers that omits zero is admitted. These conditions encode exactly an infinite set of positive exponents.",
+      "reviewer": "site-review-6UQWAiYOj9JxPddUk0z5afah9cuzDjL5-mdeVFTjG8s",
+      "scope": "The target is the universal fixed-base question E257. The full series, the set of all primes, and sets with summable exponent reciprocals are results for specified choices of A. The 1988 question with bounded shifts of the denominator is a separate extension.",
+      "source_statement": "In Erdős and Graham's 1980 book, page 62, item iii asks whether the reciprocal Mersenne subseries is irrational for any strictly increasing infinite sequence of positive exponents. Erdős repeats this in the first question of the final paragraph on page 105 in 1988."
+    },
+    "dependencies": "The fixed Formal Conjectures declaration Erdos257.erdos_257 uses the same subtype-indexed real series. Its broader natural-number domain permits zero, where Lean's real division gives a zero summand. Removing zero preserves infinitude and the sum, so the two formulations are equivalent. Mathlib supplies the summation and irrationality notions.",
+    "domains": "The exponents are positive integers, exponentiation uses natural powers, and subtraction, division, summation, and irrationality are taken in the real numbers.",
+    "nonvacuity": "The set of all positive integers and the set of all primes both satisfy the two hypotheses. The reciprocals of all positive exponents form the divergent harmonic series, while the reciprocal Mersenne sum still converges absolutely.",
+    "preparer": "site-publication-5da39c3cabfb8f1a6fa2c6d24d89d428251b97d7",
+    "reviewer": "site-review-6UQWAiYOj9JxPddUk0z5afah9cuzDjL5-mdeVFTjG8s",
+    "source_sha256": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2",
+    "target_digest": "5e83aeadbaaece7c4716f576ace3f487a641c6e770a74d5249b5e9a0db492cf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős and Graham, 1980, page 62, item iii, sentence beginning “Perhaps”. Erdős, 1988, page 105, final paragraph, first question.",
+    "path": "README.md",
+    "prior_credit": "Erdős proved irrationality for the full series in 1948 and for pairwise coprime exponents with summable reciprocals in his Mathematics Student paper. Tao and Teräväinen proved the prime-exponent case. Erdős stated the extension to exponents with summable reciprocals alone, and Will Cook supplied a written proof. These results treat specified classes of exponent sets.",
+    "revision": "5da39c3cabfb8f1a6fa2c6d24d89d428251b97d7",
+    "sha256": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2"
+  },
+  "source_digest": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2",
+  "sources": {
+    "README.md": {
+      "sha256": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (A : Set ℕ), A.Infinite → 0 ∉ A →\n  Irrational (tsum (fun n : A => (1 : ℝ) / ((2 : ℝ) ^ n.val - 1)))\n)\n",
+    "state": "preparing",
+    "target_digest": "5e83aeadbaaece7c4716f576ace3f487a641c6e770a74d5249b5e9a0db492cf2"
+  },
+  "target_id": "proposition"
+}
