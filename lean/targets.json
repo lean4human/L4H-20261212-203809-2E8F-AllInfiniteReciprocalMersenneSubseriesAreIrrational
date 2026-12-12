@@ -32,8 +32,8 @@
         "locator": "Erdős and Graham, 1980, page 62, item iii, sentence beginning “Perhaps”. Erdős, 1988, page 105, final paragraph, first question.",
         "path": "README.md",
         "prior_credit": "Erdős proved irrationality for the full series in 1948 and for pairwise coprime exponents with summable reciprocals in his Mathematics Student paper. Tao and Teräväinen proved the prime-exponent case. Erdős stated the extension to exponents with summable reciprocals alone, and Will Cook supplied a written proof. These results treat specified classes of exponent sets.",
-        "revision": "0a06b2ca5a82e452969b9e79f858e5eeb1fdf5e5",
-        "sha256": "811845fdc3f28c53be4486fbc0e6cb74598ae253e57a86d10e3120929dbd7457"
+        "revision": "5da39c3cabfb8f1a6fa2c6d24d89d428251b97d7",
+        "sha256": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2"
       },
       "state": "preparing",
       "target_digest": "5e83aeadbaaece7c4716f576ace3f487a641c6e770a74d5249b5e9a0db492cf2"
