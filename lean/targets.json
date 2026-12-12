@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203809-2E8F-AllInfiniteReciprocalMersenneSubseriesAreIrrational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A\\subseteq\\mathbb{Z}_{>0}$ be an infinite set. Is the sum\n$$\\sum_{n\\in A}\\frac{1}{2^n-1}$$\nirrational for every such $A$?",
+          "title": "Erdős–Graham problem on reciprocal Mersenne subseries",
+          "value": "The proposition fixes the universal question over arbitrary infinite sets of positive exponents. It gives a precise verification target for either a proof covering all these sets or a rational-valued subseries on one infinite set."
+        },
+        "zh": {
+          "statement": "设 $A\\subseteq\\mathbb{Z}_{>0}$ 是无限集合。对每个这样的 $A$，级数\n$$\\sum_{n\\in A}\\frac{1}{2^n-1}$$\n的和都是无理数吗？",
+          "title": "埃尔德什–格雷厄姆的梅森数倒数子级数无理性问题",
+          "value": "该命题精确刻画任意无限正整数下标集合上的全称问题。证明须覆盖所有此类集合，否证则须给出一个级数和为有理数的无限下标集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham, 1980, page 62, item iii, sentence beginning “Perhaps”. Erdős, 1988, page 105, final paragraph, first question.",
+        "path": "README.md",
+        "prior_credit": "Erdős proved irrationality for the full series in 1948 and for pairwise coprime exponents with summable reciprocals in his Mathematics Student paper. Tao and Teräväinen proved the prime-exponent case. Erdős stated the extension to exponents with summable reciprocals alone, and Will Cook supplied a written proof. These results treat specified classes of exponent sets.",
+        "revision": "0a06b2ca5a82e452969b9e79f858e5eeb1fdf5e5",
+        "sha256": "811845fdc3f28c53be4486fbc0e6cb74598ae253e57a86d10e3120929dbd7457"
+      },
+      "state": "preparing",
+      "target_digest": "5e83aeadbaaece7c4716f576ace3f487a641c6e770a74d5249b5e9a0db492cf2"
+    }
+  }
 }
