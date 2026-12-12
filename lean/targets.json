@@ -24,6 +24,30 @@
           "value": "该命题精确刻画任意无限正整数下标集合上的全称问题。证明须覆盖所有此类集合，否证则须给出一个级数和为有理数的无限下标集合。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero would make the classical denominator vanish. At the smallest allowed exponent, one, the term and its geometric upper bound both equal one. Finite sets, including the empty set, give rational finite sums and are excluded.",
+        "correspondence": {
+          "conclusion": "Irrational asserts that the resulting real sum has no rational value. One admissible set with a rational sum would refute the proposition.",
+          "correspondence": "An infinite subset of positive integers has a strictly increasing enumeration. Conversely, the range of each infinite strictly increasing sequence of positive integers is an infinite set. Absolute convergence identifies the sum along the enumeration with the subtype sum.",
+          "definitions": "The set A consists of natural numbers. The subtype indexed by A supplies the actual exponent through n.val. The summand and sum are real, with fixed base two and denominator two to that exponent minus one.",
+          "hypotheses": "Every infinite subset of the natural numbers that omits zero is admitted. These conditions encode exactly an infinite set of positive exponents.",
+          "reviewer": "site-review-6UQWAiYOj9JxPddUk0z5afah9cuzDjL5-mdeVFTjG8s",
+          "scope": "The target is the universal fixed-base question E257. The full series, the set of all primes, and sets with summable exponent reciprocals are results for specified choices of A. The 1988 question with bounded shifts of the denominator is a separate extension.",
+          "source_statement": "In Erdős and Graham's 1980 book, page 62, item iii asks whether the reciprocal Mersenne subseries is irrational for any strictly increasing infinite sequence of positive exponents. Erdős repeats this in the first question of the final paragraph on page 105 in 1988."
+        },
+        "dependencies": "The fixed Formal Conjectures declaration Erdos257.erdos_257 uses the same subtype-indexed real series. Its broader natural-number domain permits zero, where Lean's real division gives a zero summand. Removing zero preserves infinitude and the sum, so the two formulations are equivalent. Mathlib supplies the summation and irrationality notions.",
+        "domains": "The exponents are positive integers, exponentiation uses natural powers, and subtraction, division, summation, and irrationality are taken in the real numbers.",
+        "evidence": {
+          "audit_sha256": "70bdc54c88c9fd9b8de5ab0ca01a22f0242eda071d5e92986aa3ec34c1fbfffb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "74ef5f0a8dfecd7265f5563d6ebd0309353cd3c04c32512108d4c480ee66960b"
+        },
+        "nonvacuity": "The set of all positive integers and the set of all primes both satisfy the two hypotheses. The reciprocals of all positive exponents form the divergent harmonic series, while the reciprocal Mersenne sum still converges absolutely.",
+        "preparer": "site-publication-5da39c3cabfb8f1a6fa2c6d24d89d428251b97d7",
+        "reviewer": "site-review-6UQWAiYOj9JxPddUk0z5afah9cuzDjL5-mdeVFTjG8s",
+        "source_sha256": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2",
+        "target_digest": "5e83aeadbaaece7c4716f576ace3f487a641c6e770a74d5249b5e9a0db492cf2"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "5da39c3cabfb8f1a6fa2c6d24d89d428251b97d7",
         "sha256": "5acf77c625efd64d6226a9cfbb7870c1218bdc4892277356159a5d5831385dd2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e83aeadbaaece7c4716f576ace3f487a641c6e770a74d5249b5e9a0db492cf2"
     }
   }
